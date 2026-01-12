@@ -1,0 +1,576 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>县三初体测成绩标准查询</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            font-family: "Microsoft YaHei", sans-serif;
+        }
+        body {
+            margin: 0;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            background-color: white;
+            border-radius: 8px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+            padding: 20px;
+        }
+        h1 {
+            text-align: center;
+            color: #333;
+            margin-bottom: 30px;
+        }
+        .gender-tabs {
+            display: flex;
+            margin-bottom: 20px;
+            border-bottom: 1px solid #ddd;
+        }
+        .gender-tab {
+            padding: 10px 20px;
+            cursor: pointer;
+            background-color: #f1f1f1;
+            border: 1px solid #ddd;
+            border-bottom: none;
+            border-radius: 5px 5px 0 0;
+            margin-right: 5px;
+        }
+        .gender-tab.active {
+            background-color: #4CAF50;
+            color: white;
+            border-color: #4CAF50;
+        }
+        .gender-content {
+            display: none;
+        }
+        .gender-content.active {
+            display: block;
+        }
+        .test-section {
+            margin-bottom: 20px;
+            padding: 15px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+        }
+        .test-section h3 {
+            margin-top: 0;
+            color: #333;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 10px;
+        }
+        .input-group {
+            display: flex;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        .input-group label {
+            width: 120px;
+            font-weight: bold;
+        }
+        .input-group input {
+            padding: 8px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            width: 150px;
+        }
+        .input-group span {
+            margin-left: 10px;
+        }
+        .result {
+            font-weight: bold;
+            color: #4CAF50;
+            margin-left: 10px;
+        }
+        .total-score {
+            font-size: 1.2em;
+            font-weight: bold;
+            text-align: center;
+            margin-top: 20px;
+            padding: 10px;
+            background-color: #f1f1f1;
+            border-radius: 4px;
+        }
+        .hint {
+            font-size: 0.85em;
+            color: #666;
+            margin-top: 5px;
+            margin-left: 120px;
+        }
+        .error {
+            color: #f44336;
+            font-size: 0.85em;
+            margin-top: 5px;
+            margin-left: 120px;
+        }
+        .footer {
+            text-align: center;
+            margin-top: 20px;
+            color: #777;
+            font-size: 0.9em;
+        }
+        .auto-calc-note {
+            background-color: #e7f3ff;
+            border-left: 4px solid #2196F3;
+            padding: 10px;
+            margin-bottom: 20px;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>县三初体测成绩标准查询</h1>
+        
+        <div class="auto-calc-note">
+            <strong>提示：</strong>输入成绩后系统会自动计算得分，也可以按回车键确认计算。
+        </div>
+        
+        <div class="gender-tabs">
+            <div class="gender-tab active" data-gender="male">男生测试项目</div>
+            <div class="gender-tab" data-gender="female">女生测试项目</div>
+        </div>
+        
+        <div id="male-content" class="gender-content active">
+            <!-- 男生篮球运球 -->
+            <div class="test-section">
+                <h3>篮球运球</h3>
+                <div class="input-group">
+                    <label>成绩:</label>
+                    <input type="number" id="male-basketball" step="0.1" min="0" placeholder="输入秒数">
+                    <span>得分: <span class="result" id="male-basketball-score">-</span></span>
+                </div>
+                <div class="hint">单位：秒 (有效范围: 9.4-27.4秒，超过27.4秒得0分)</div>
+                <div class="error" id="male-basketball-error"></div>
+            </div>
+            
+            <!-- 男生足球运球 -->
+            <div class="test-section">
+                <h3>足球运球</h3>
+                <div class="input-group">
+                    <label>成绩:</label>
+                    <input type="number" id="male-soccer" step="0.1" min="0" placeholder="输入秒数">
+                    <span>得分: <span class="result" id="male-soccer-score">-</span></span>
+                </div>
+                <div class="hint">单位：秒 (有效范围: 7.5-16.9秒，超过16.9秒得0分)</div>
+                <div class="error" id="male-soccer-error"></div>
+            </div>
+            
+            <!-- 男生排球垫球 -->
+            <div class="test-section">
+                <h3>排球垫球</h3>
+                <div class="input-group">
+                    <label>成绩:</label>
+                    <input type="number" id="male-volleyball" min="0" placeholder="输入个数">
+                    <span>得分: <span class="result" id="male-volleyball-score">-</span></span>
+                </div>
+                <div class="hint">单位：个 (有效范围: 5-40个，少于5个得0分)</div>
+                <div class="error" id="male-volleyball-error"></div>
+            </div>
+            
+            <!-- 男生立定跳远 -->
+            <div class="test-section">
+                <h3>立定跳远</h3>
+                <div class="input-group">
+                    <label>成绩:</label>
+                    <input type="number" id="male-longjump" step="0.01" min="0" placeholder="输入米数">
+                    <span>得分: <span class="result" id="male-longjump-score">-</span></span>
+                </div>
+                <div class="hint">单位：米 (有效范围: 1.6-2.5米，少于1.6米得0分)</div>
+                <div class="error" id="male-longjump-error"></div>
+            </div>
+            
+            <!-- 男生引体向上 -->
+            <div class="test-section">
+                <h3>引体向上</h3>
+                <div class="input-group">
+                    <label>成绩:</label>
+                    <input type="number" id="male-pullup" min="0" placeholder="输入个数">
+                    <span>得分: <span class="result" id="male-pullup-score">-</span></span>
+                </div>
+                <div class="hint">单位：个 (有效范围: 1-15个，少于1个得0分)</div>
+                <div class="error" id="male-pullup-error"></div>
+            </div>
+            
+            <!-- 男生1000米 -->
+            <div class="test-section">
+                <h3>1000米跑</h3>
+                <div class="input-group">
+                    <label>成绩:</label>
+                    <input type="number" id="male-running" step="0.01" min="0" placeholder="如: 3.45">
+                    <span>得分: <span class="result" id="male-running-score">-</span></span>
+                </div>
+                <div class="hint">单位：分钟 (使用小数格式，如3.45表示3分45秒，秒数部分不能超过59，超过6分35秒得0分)</div>
+                <div class="error" id="male-running-error"></div>
+            </div>
+            
+            <div class="total-score">
+                男生总分: <span id="male-total-score">0</span>
+            </div>
+        </div>
+        
+        <div id="female-content" class="gender-content">
+            <!-- 女生篮球运球 -->
+            <div class="test-section">
+                <h3>篮球运球</h3>
+                <div class="input-group">
+                    <label>成绩:</label>
+                    <input type="number" id="female-basketball" step="0.1" min="0" placeholder="输入秒数">
+                    <span>得分: <span class="result" id="female-basketball-score">-</span></span>
+                </div>
+                <div class="hint">单位：秒 (有效范围: 12-32.6秒，超过32.6秒得0分)</div>
+                <div class="error" id="female-basketball-error"></div>
+            </div>
+            
+            <!-- 女生足球运球 -->
+            <div class="test-section">
+                <h3>足球运球</h3>
+                <div class="input-group">
+                    <label>成绩:</label>
+                    <input type="number" id="female-soccer" step="0.1" min="0" placeholder="输入秒数">
+                    <span>得分: <span class="result" id="female-soccer-score">-</span></span>
+                </div>
+                <div class="hint">单位：秒 (有效范围: 8.1-25.1秒，超过25.1秒得0分)</div>
+                <div class="error" id="female-soccer-error"></div>
+            </div>
+            
+            <!-- 女生排球垫球 -->
+            <div class="test-section">
+                <h3>排球垫球</h3>
+                <div class="input-group">
+                    <label>成绩:</label>
+                    <input type="number" id="female-volleyball" min="0" placeholder="输入个数">
+                    <span>得分: <span class="result" id="female-volleyball-score">-</span></span>
+                </div>
+                <div class="hint">单位：个 (有效范围: 5-40个，少于5个得0分)</div>
+                <div class="error" id="female-volleyball-error"></div>
+            </div>
+            
+            <!-- 女生立定跳远 -->
+            <div class="test-section">
+                <h3>立定跳远</h3>
+                <div class="input-group">
+                    <label>成绩:</label>
+                    <input type="number" id="female-longjump" step="0.01" min="0" placeholder="输入米数">
+                    <span>得分: <span class="result" id="female-longjump-score">-</span></span>
+                </div>
+                <div class="hint">单位：米 (有效范围: 1.21-2.02米，少于1.21米得0分)</div>
+                <div class="error" id="female-longjump-error"></div>
+            </div>
+            
+            <!-- 女生仰卧起坐 -->
+            <div class="test-section">
+                <h3>仰卧起坐</h3>
+                <div class="input-group">
+                    <label>成绩:</label>
+                    <input type="number" id="female-situps" min="0" placeholder="输入个数">
+                    <span>得分: <span class="result" id="female-situps-score">-</span></span>
+                </div>
+                <div class="hint">单位：个 (有效范围: 12-52个，少于12个得0分)</div>
+                <div class="error" id="female-situps-error"></div>
+            </div>
+            
+            <!-- 女生800米 -->
+            <div class="test-section">
+                <h3>800米跑</h3>
+                <div class="input-group">
+                    <label>成绩:</label>
+                    <input type="number" id="female-running" step="0.01" min="0" placeholder="如: 3.25">
+                    <span>得分: <span class="result" id="female-running-score">-</span></span>
+                </div>
+                <div class="hint">单位：分钟 (使用小数格式，如3.25表示3分25秒，秒数部分不能超过59，超过5分35秒得0分)</div>
+                <div class="error" id="female-running-error"></div>
+            </div>
+            
+            <div class="total-score">
+                女生总分: <span id="female-total-score">0</span>
+            </div>
+        </div>
+        
+        <div class="footer">
+            东明县第三初级中学体育测试成绩查询系统 &copy; 2023
+        </div>
+    </div>
+
+    <script>
+        // 男生评分数据
+        const maleData = {
+            basketball: [
+                {score: 10, value: 9.4}, {score: 9.8, value: 9.8}, {score: 9.6, value: 10.4},
+                {score: 9.4, value: 11.1}, {score: 9.2, value: 11.9}, {score: 9, value: 12.8},
+                {score: 8.7, value: 13.2}, {score: 8.4, value: 13.7}, {score: 8.1, value: 14.3},
+                {score: 7.8, value: 15.1}, {score: 7.5, value: 15.8}, {score: 7.2, value: 16.4},
+                {score: 6.9, value: 17.4}, {score: 6.6, value: 18.3}, {score: 6.3, value: 19.6},
+                {score: 6, value: 20.8}, {score: 5, value: 21.6}, {score: 4, value: 22.9},
+                {score: 3, value: 24.1}, {score: 2, value: 25.8}, {score: 1, value: 27.4}
+            ],
+            soccer: [
+                {score: 10, value: 7.5}, {score: 9.8, value: 7.7}, {score: 9.6, value: 8.1},
+                {score: 9.4, value: 8.5}, {score: 9.2, value: 8.9}, {score: 9, value: 9.4},
+                {score: 8.7, value: 9.7}, {score: 8.4, value: 10.1}, {score: 8.1, value: 10.5},
+                {score: 7.8, value: 11.1}, {score: 7.5, value: 11.6}, {score: 7.2, value: 11.9},
+                {score: 6.9, value: 12.4}, {score: 6.6, value: 12.9}, {score: 6.3, value: 13.5},
+                {score: 6, value: 14.1}, {score: 5, value: 14.5}, {score: 4, value: 15},
+                {score: 3, value: 15.5}, {score: 2, value: 16.2}, {score: 1, value: 16.9}
+            ],
+            volleyball: [
+                {score: 10, value: 40}, {score: 9.8, value: 39}, {score: 9.6, value: 38},
+                {score: 9.4, value: 37}, {score: 9.2, value: 36}, {score: 9, value: 35},
+                {score: 8.7, value: 33}, {score: 8.4, value: 31}, {score: 8.1, value: 29},
+                {score: 7.8, value: 27}, {score: 7.5, value: 25}, {score: 7.2, value: 23},
+                {score: 6.9, value: 21}, {score: 6.6, value: 19}, {score: 6.3, value: 17},
+                {score: 6, value: 16}, {score: 5, value: 12}, {score: 4, value: 10},
+                {score: 3, value: 8}, {score: 2, value: 6}, {score: 1, value: 5}
+            ],
+            longjump: [
+                {score: 20, value: 2.5}, {score: 19, value: 2.45}, {score: 18, value: 2.4},
+                {score: 17, value: 2.33}, {score: 16, value: 2.25}, {score: 15.6, value: 2.21},
+                {score: 15.2, value: 2.17}, {score: 14.8, value: 2.13}, {score: 14.4, value: 2.09},
+                {score: 14, value: 2.05}, {score: 13.6, value: 2.01}, {score: 13.2, value: 1.97},
+                {score: 12.8, value: 1.93}, {score: 12.4, value: 1.89}, {score: 12, value: 1.85},
+                {score: 10, value: 1.8}, {score: 8, value: 1.75}, {score: 6, value: 1.7},
+                {score: 4, value: 1.65}, {score: 2, value: 1.6}
+            ],
+            pullup: [
+                {score: 20, value: 15}, {score: 19, value: 14}, {score: 18, value: 13},
+                {score: 17, value: 12}, {score: 16, value: 11}, {score: 15.6, value: 0},
+                {score: 15.2, value: 10}, {score: 14.8, value: 0}, {score: 14.4, value: 9},
+                {score: 14, value: 0}, {score: 13.6, value: 8}, {score: 13.2, value: 0},
+                {score: 12.8, value: 7}, {score: 12.4, value: 0}, {score: 12, value: 6},
+                {score: 10, value: 5}, {score: 8, value: 4}, {score: 6, value: 3},
+                {score: 4, value: 2}, {score: 2, value: 1}
+            ],
+            running: [
+                {score: 30, value: 220}, {score: 28.5, value: 225}, {score: 27, value: 230},
+                {score: 25.5, value: 237}, {score: 24, value: 245}, {score: 23.4, value: 250},
+                {score: 22.8, value: 255}, {score: 22.2, value: 260}, {score: 21.6, value: 265},
+                {score: 21, value: 270}, {score: 20.4, value: 275}, {score: 19.8, value: 280},
+                {score: 19.2, value: 285}, {score: 18.6, value: 290}, {score: 18, value: 295},
+                {score: 15, value: 315}, {score: 12, value: 335}, {score: 9, value: 355},
+                {score: 6, value: 375}, {score: 3, value: 395}
+            ]
+        };
+
+        // 女生评分数据
+        const femaleData = {
+            basketball: [
+                {score: 10, value: 12}, {score: 9.8, value: 12.3}, {score: 9.6, value: 12.8},
+                {score: 9.4, value: 13.4}, {score: 9.2, value: 14.1}, {score: 9, value: 14.8},
+                {score: 8.7, value: 15.5}, {score: 8.4, value: 16.6}, {score: 8.1, value: 17.7},
+                {score: 7.8, value: 19.2}, {score: 7.5, value: 20.6}, {score: 7.2, value: 21.4},
+                {score: 6.9, value: 22.6}, {score: 6.6, value: 23.9}, {score: 6.3, value: 25.5},
+                {score: 6, value: 27.1}, {score: 5, value: 27.8}, {score: 4, value: 28.8},
+                {score: 3, value: 29.9}, {score: 2, value: 31.2}, {score: 1, value: 32.6}
+            ],
+            soccer: [
+                {score: 10, value: 8.1}, {score: 9.8, value: 8.6}, {score: 9.6, value: 9.4},
+                {score: 9.4, value: 10.2}, {score: 9.2, value: 11.3}, {score: 9, value: 12.3},
+                {score: 8.7, value: 12.7}, {score: 8.4, value: 13.3}, {score: 8.1, value: 14},
+                {score: 7.8, value: 14.8}, {score: 7.5, value: 15.7}, {score: 7.2, value: 16.4},
+                {score: 6.9, value: 17.5}, {score: 6.6, value: 18.6}, {score: 6.3, value: 20.1},
+                {score: 6, value: 21.6}, {score: 5, value: 22}, {score: 4, value: 22.7},
+                {score: 3, value: 23.3}, {score: 2, value: 24.2}, {score: 1, value: 25.1}
+            ],
+            volleyball: [
+                {score: 10, value: 40}, {score: 9.8, value: 39}, {score: 9.6, value: 38},
+                {score: 9.4, value: 37}, {score: 9.2, value: 36}, {score: 9, value: 35},
+                {score: 8.7, value: 33}, {score: 8.4, value: 31}, {score: 8.1, value: 29},
+                {score: 7.8, value: 27}, {score: 7.5, value: 25}, {score: 7.2, value: 23},
+                {score: 6.9, value: 21}, {score: 6.6, value: 19}, {score: 6.3, value: 17},
+                {score: 6, value: 16}, {score: 5, value: 12}, {score: 4, value: 10},
+                {score: 3, value: 8}, {score: 2, value: 6}, {score: 1, value: 5}
+            ],
+            longjump: [
+                {score: 20, value: 2.02}, {score: 19, value: 1.96}, {score: 18, value: 1.9},
+                {score: 17, value: 1.83}, {score: 16, value: 1.76}, {score: 15.6, value: 1.73},
+                {score: 15.2, value: 1.7}, {score: 14.8, value: 1.67}, {score: 14.4, value: 1.64},
+                {score: 14, value: 1.61}, {score: 13.6, value: 1.58}, {score: 13.2, value: 1.55},
+                {score: 12.8, value: 1.52}, {score: 12.4, value: 1.49}, {score: 12, value: 1.46},
+                {score: 10, value: 1.41}, {score: 8, value: 1.36}, {score: 6, value: 1.31},
+                {score: 4, value: 1.26}, {score: 2, value: 1.21}
+            ],
+            situps: [
+                {score: 20, value: 52}, {score: 19, value: 50}, {score: 18, value: 48},
+                {score: 17, value: 45}, {score: 16, value: 42}, {score: 15.6, value: 40},
+                {score: 15.2, value: 38}, {score: 14.8, value: 36}, {score: 14.4, value: 34},
+                {score: 14, value: 32}, {score: 13.6, value: 30}, {score: 13.2, value: 28},
+                {score: 12.8, value: 26}, {score: 12.4, value: 24}, {score: 12, value: 22},
+                {score: 10, value: 20}, {score: 8, value: 18}, {score: 6, value: 16},
+                {score: 4, value: 14}, {score: 2, value: 12}
+            ],
+            running: [
+                {score: 30, value: 205}, {score: 28.5, value: 212}, {score: 27, value: 219},
+                {score: 25.5, value: 227}, {score: 24, value: 235}, {score: 23.4, value: 240},
+                {score: 22.8, value: 245}, {score: 22.2, value: 250}, {score: 21.6, value: 255},
+                {score: 21, value: 260}, {score: 20.4, value: 265}, {score: 19.8, value: 270},
+                {score: 19.2, value: 275}, {score: 18.6, value: 280}, {score: 18, value: 285},
+                {score: 15, value: 295}, {score: 12, value: 305}, {score: 9, value: 315},
+                {score: 6, value: 325}, {score: 3, value: 335}
+            ]
+        };
+
+        // 页面加载完成后初始化
+        document.addEventListener('DOMContentLoaded', function() {
+            // 初始化性别标签切换
+            document.querySelectorAll('.gender-tab').forEach(tab => {
+                tab.addEventListener('click', function() {
+                    // 移除所有活动标签
+                    document.querySelectorAll('.gender-tab').forEach(t => {
+                        t.classList.remove('active');
+                    });
+                    // 添加活动标签
+                    this.classList.add('active');
+                    
+                    // 隐藏所有内容
+                    document.querySelectorAll('.gender-content').forEach(content => {
+                        content.classList.remove('active');
+                    });
+                    // 显示对应内容
+                    const gender = this.getAttribute('data-gender');
+                    document.getElementById(`${gender}-content`).classList.add('active');
+                });
+            });
+
+            // 为所有输入框添加事件监听
+            const allInputs = document.querySelectorAll('input[type="number"]');
+            allInputs.forEach(input => {
+                // 输入时自动计算
+                input.addEventListener('input', function() {
+                    const id = this.id;
+                    const parts = id.split('-');
+                    const gender = parts[0];
+                    const test = parts[1];
+                    calculateScore(gender, test);
+                });
+                
+                // 按回车键时也计算
+                input.addEventListener('keypress', function(e) {
+                    if (e.key === 'Enter') {
+                        const id = this.id;
+                        const parts = id.split('-');
+                        const gender = parts[0];
+                        const test = parts[1];
+                        calculateScore(gender, test);
+                    }
+                });
+            });
+        });
+
+        // 计算分数
+        function calculateScore(gender, test) {
+            const inputElement = document.getElementById(`${gender}-${test}`);
+            const resultElement = document.getElementById(`${gender}-${test}-score`);
+            const errorElement = document.getElementById(`${gender}-${test}-error`);
+            const value = inputElement.value;
+            
+            // 清除之前的错误信息
+            errorElement.textContent = '';
+            
+            if (!value) {
+                resultElement.textContent = '-';
+                updateTotalScore(gender);
+                return;
+            }
+            
+            let score = 0;
+            const data = gender === 'male' ? maleData[test] : femaleData[test];
+            
+            if (test === 'running') {
+                // 处理跑步时间格式（小数形式）
+                const timeInSeconds = parseDecimalTime(value);
+                if (timeInSeconds === -1) {
+                    errorElement.textContent = '时间格式错误，秒数部分不能超过59';
+                    resultElement.textContent = '-';
+                    return;
+                }
+                
+                // 跑步时间越短得分越高
+                for (let i = 0; i < data.length; i++) {
+                    if (timeInSeconds <= data[i].value) {
+                        score = data[i].score;
+                        break;
+                    }
+                }
+                // 如果时间超过最大值，得0分
+                if (timeInSeconds > data[data.length - 1].value) {
+                    score = 0;
+                }
+            } else if (test === 'basketball' || test === 'soccer') {
+                // 运球时间越短得分越高
+                const time = parseFloat(value);
+                
+                // 检查是否超过最低阈值（得0分）
+                const minScoreValue = data[data.length - 1].value;
+                if (time > minScoreValue) {
+                    score = 0;
+                } else {
+                    for (let i = 0; i < data.length; i++) {
+                        if (time <= data[i].value) {
+                            score = data[i].score;
+                            break;
+                        }
+                    }
+                }
+            } else {
+                // 其他项目：数值越大得分越高
+                const num = parseFloat(value);
+                
+                // 检查是否低于最低阈值（得0分）
+                const minScoreValue = data[data.length - 1].value;
+                if (num < minScoreValue) {
+                    score = 0;
+                } else {
+                    for (let i = 0; i < data.length; i++) {
+                        if (num >= data[i].value) {
+                            score = data[i].score;
+                            break;
+                        }
+                    }
+                }
+            }
+            
+            resultElement.textContent = score;
+            updateTotalScore(gender);
+        }
+
+        // 解析小数时间格式（如3.45 -> 3分45秒 = 225秒）
+        function parseDecimalTime(timeStr) {
+            const time = parseFloat(timeStr);
+            if (isNaN(time)) return -1;
+            
+            const minutes = Math.floor(time);
+            const seconds = Math.round((time - minutes) * 100);
+            
+            // 检查秒数是否合法（不能超过59）
+            if (seconds >= 60) {
+                return -1;
+            }
+            
+            return minutes * 60 + seconds;
+        }
+
+        // 更新总分
+        function updateTotalScore(gender) {
+            let total = 0;
+            const tests = gender === 'male' 
+                ? ['basketball', 'soccer', 'volleyball', 'longjump', 'pullup', 'running']
+                : ['basketball', 'soccer', 'volleyball', 'longjump', 'situps', 'running'];
+            
+            tests.forEach(test => {
+                const scoreElement = document.getElementById(`${gender}-${test}-score`);
+                const score = parseFloat(scoreElement.textContent);
+                if (!isNaN(score)) {
+                    total += score;
+                }
+            });
+            
+            document.getElementById(`${gender}-total-score`).textContent = total.toFixed(1);
+        }
+    </script>
+</body>
+</html>
